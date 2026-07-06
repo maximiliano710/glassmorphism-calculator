@@ -1,0 +1,195 @@
+body {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: rgb(243, 243, 243); 
+    transition: background-color 0.5s ease;
+    user-select: none;
+    padding:1rem;
+}
+
+
+
+.containerCalculator{
+    width: 359px;
+    height: fit-content;
+    background: linear-gradient(to bottom left , rgba(65, 65, 65, 0.087), rgba(89, 91, 91, 0.844));
+    border-radius: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding-top: 50px;
+    box-shadow:  -10px 20px 12px 0px rgba(0, 0, 0, 0.5), 0px 0px 20px 0px rgba(0, 0, 0, 0.5);
+}
+
+
+.screen{
+    text-shadow: -4px 8px 5px ;
+    box-shadow: inset 0px 0px 10px rgba(255, 255, 255, 0.02), 0px 4px 10px rgba(0, 0, 0, 0.15);
+    border: 1px solid gray;
+    border-radius: 10px;
+    width: 90%;
+    height: 100px;
+    background: rgba(0,255 , 0, 0.08); 
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 10px;
+    margin-bottom: 20px;
+    font-size: 40px;
+    overflow: hidden;
+    font-family: 'Orbitron', sans-serif;
+    
+    
+}
+
+.tittle{
+    color: transparent;
+    text-shadow: -1px -1px 2px rgba(255, 255, 255, .8);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, .2);
+    font-size: 2rem;
+    font-family:'Orbitron', 'sans-serif';
+}    
+
+.pwroff {
+    position: absolute;
+    top: 30px;
+    left: 10px;
+    padding: 10px 20px;
+    border-radius: 1rem;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 10px 10px 10px 0px rgba(0, 0, 0, 0.129);
+    box-shadow: -5px 5px 10px 0px rgba(0, 0, 0, 0.397);
+    user-select: none;
+    font-size: 1.5rem;
+}
+
+.pwroff:hover{
+    background-color: rgb(194, 207, 207);
+cursor: pointer;
+user-select: none;
+}
+
+.pwroff:active{
+    box-shadow: inset 0px 0px 10px 0px rgba(0, 0, 0, 0.5);
+}
+
+.theme{
+    position: absolute;
+    top: 30px;
+    right: 10px;
+    padding: 10px 20px;
+    border-radius: 1rem;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 10px 10px 10px 0px rgba(0, 0, 0, 0.129);
+    box-shadow:  -5px 5px 10px 0px rgba(0, 0, 0, 0.397);
+    user-select: none;
+    font-size: 1.5rem;
+}
+
+.theme:hover{
+    background-color: rgb(194, 207, 207);
+    cursor: pointer;
+    user-select: none;
+}
+
+.theme:active{
+    box-shadow: inset 0px 0px 10px 0px rgba(0, 0, 0, 0.5);
+    
+}
+
+.buttonsContainer{
+    user-select: unset;
+    border: 1px solid gray;
+    border-radius: 3rem;
+    padding: 11px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    width: 90%;
+    height: 70%;
+    margin-bottom: 20px;
+}
+
+.btn {
+    text-shadow: -4px 4px 2px   black;
+  /* Tamaño y forma icónica de Apple (bordes redondeados pero no círculos perfectos) */
+  width: 75px;
+  height: 75px;
+  border-radius: 24px; /* Estilo squircle/curva suave de iOS */
+  border: 1px solid rgba(255, 255, 255, 0.25); /* Borde de vidrio fino */
+  cursor: pointer;
+  outline: none;
+  
+  /* El efecto Glassmorphism del iPhone */
+  background: rgba(255, 255, 255, 0.08); 
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); /* Soporte para Safari/iOS */
+  
+  /* Posicionamiento para el reflejo tridimensional */
+  position: relative;
+  overflow: hidden; /* Mantiene el reflejo dentro de la curva del botón */
+  
+  /* Tipografía limpia estilo San Francisco */
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  
+  /* Animación premium, rápida y fluida */
+  transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Sombras ultra sutiles (más luz ambiental que oscuridad) */
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3); 
+}
+
+/* El reflejo curvo superior que le da el aspecto de "gota de vidrio" */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  /* Un degradado elíptico que simula un reflejo de luz curvo en la parte de arriba */
+  background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 50%);
+  pointer-events: none;
+}
+
+/* Comportamiento al pasar el mouse (Hover en web) */
+.btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 12px 36px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* El "Tap" de iOS (Active) */
+.btn:active {
+  transform: scale(0.95); /* Feedback táctil sutil */
+  background: rgba(255, 255, 255, 0.25); /* Se oscurece/aclara al presionarlo */
+  backdrop-filter: blur(30px);
+}
+
+.operador {
+  background: rgba(255, 159, 10, 0.25); /* Naranja iOS traslúcido */
+  color: #ff9f0a;
+  border-color: rgba(255, 159, 10, 0.4);
+}
+
+
+
+
+.operador-igual{
+    background-color: rgb(149, 168, 219);
+}
